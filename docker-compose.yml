@@ -1,0 +1,52 @@
+services:
+  valkey-node1:
+    image: valkey/valkey-bundle:8.1.0-alpine
+    container_name: valkey-node1
+    ports:
+      - "6379:6379"
+    command: ["valkey-server", "--cluster-enabled", "yes", "--cluster-config-file", "nodes.conf", "--cluster-node-timeout", "5000", "--appendonly", "yes", "--cluster-announce-hostname", "valkey-node1"]
+    networks:
+      - valkey-cluster
+  valkey-node2:
+    image: valkey/valkey-bundle:8.1.0-alpine
+    container_name: valkey-node2
+    ports:
+      - "6380:6379"
+    command: ["valkey-server", "--cluster-enabled", "yes", "--cluster-config-file", "nodes.conf", "--cluster-node-timeout", "5000", "--appendonly", "yes", "--cluster-announce-hostname", "valkey-node2"]
+    networks:
+      - valkey-cluster
+  valkey-node3:
+    image: valkey/valkey-bundle:8.1.0-alpine
+    container_name: valkey-node3
+    ports:
+      - "6381:6379"
+    command: ["valkey-server", "--cluster-enabled", "yes", "--cluster-config-file", "nodes.conf", "--cluster-node-timeout", "5000", "--appendonly", "yes", "--cluster-announce-hostname", "valkey-node3"]
+    networks:
+      - valkey-cluster
+  valkey-replica1:
+    image: valkey/valkey-bundle:8.1.0-alpine
+    container_name: valkey-replica1
+    ports:
+      - "6382:6379"
+    command: ["valkey-server", "--cluster-enabled", "yes", "--cluster-config-file", "nodes.conf", "--cluster-node-timeout", "5000", "--appendonly", "yes", "--cluster-announce-hostname", "valkey-replica1"]
+    networks:
+      - valkey-cluster
+  valkey-replica2:
+    image: valkey/valkey-bundle:8.1.0-alpine
+    container_name: valkey-replica2
+    ports:
+      - "6383:6379"
+    command: ["valkey-server", "--cluster-enabled", "yes", "--cluster-config-file", "nodes.conf", "--cluster-node-timeout", "5000", "--appendonly", "yes", "--cluster-announce-hostname", "valkey-replica2"]
+    networks:
+      - valkey-cluster
+  valkey-replica3:
+    image: valkey/valkey-bundle:8.1.0-alpine
+    container_name: valkey-replica3
+    ports:
+      - "6384:6379"
+    command: ["valkey-server", "--cluster-enabled", "yes", "--cluster-config-file", "nodes.conf", "--cluster-node-timeout", "5000", "--appendonly", "yes", "--cluster-announce-hostname", "valkey-replica3"]
+    networks:
+      - valkey-cluster
+networks:
+  valkey-cluster:
+    driver: bridge
