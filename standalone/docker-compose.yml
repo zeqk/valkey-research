@@ -1,0 +1,36 @@
+services:
+  valkey-master:
+    image: valkey/valkey-bundle:8.1.0-alpine
+    container_name: valkey-master
+    ports:
+      - "6379:6379"
+    command: ["valkey-server", "--appendonly", "yes"]
+    networks:
+      - valkey-standalone
+  valkey-replica1:
+    image: valkey/valkey-bundle:8.1.0-alpine
+    container_name: valkey-replica1
+    ports:
+      - "6380:6379"
+    command: ["valkey-server", "--appendonly", "yes", "--replicaof", "valkey-master", "6379"]
+    networks:
+      - valkey-standalone
+  valkey-replica2:
+    image: valkey/valkey-bundle:8.1.0-alpine
+    container_name: valkey-replica2
+    ports:
+      - "6381:6379"
+    command: ["valkey-server", "--appendonly", "yes", "--replicaof", "valkey-master", "6379"]
+    networks:
+      - valkey-standalone
+  valkey-replica3:
+    image: valkey/valkey-bundle:8.1.0-alpine
+    container_name: valkey-replica3
+    ports:
+      - "6382:6379"
+    command: ["valkey-server", "--appendonly", "yes", "--replicaof", "valkey-master", "6379"]
+    networks:
+      - valkey-standalone
+networks:
+  valkey-standalone:
+    driver: bridge
