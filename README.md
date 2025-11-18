@@ -17,6 +17,8 @@ INFO modules
 SET myKey "Hello"
 
 GET myKey
+
+KEYS *
 ```
 https://valkey.io/commands/  
 https://redis.io/learn/howtos/quick-start/cheat-sheet
